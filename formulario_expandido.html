@@ -1191,7 +1191,7 @@
 
     try {
       // Envia via backend Flask — todos os campos incluindo currículo
-      const response = await fetch('/enviar', {
+      const response = await fetch('https://formulario-adv-junior-production.up.railway.app//enviar', {
         method: 'POST',
         body: formData   // FormData já inclui todos os campos e o arquivo
       });
