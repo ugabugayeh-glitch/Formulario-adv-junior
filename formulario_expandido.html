@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processo Seletivo: Advogado(a) de Alta Performance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-main: #121212;
+      --bg-card: #1A1A1A;
+      --bg-input: #1E1E1E;
+      --border-default: #2E2E2E;
+      --border-focus: #A77DFF;
+      --purple: #A77DFF;
+      --purple-dark: #7B4FD4;
+      --purple-light: #C4A3FF;
+      --text-primary: #EAEAEA;
+      --text-secondary: #9A9A9A;
+      --text-label: #CFCFCF;
+      --success: #4CAF50;
+      --error: #FF5252;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #1A0A2E 0%, #0D0D0D 60%, #1A0A2E 100%);
+      border-bottom: 1px solid #2A1A4A;
+      padding: 60px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(167,125,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(167,125,255,0.15);
+      border: 1px solid rgba(167,125,255,0.35);
+      color: var(--purple-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--purple); }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+    .hero-stat span { font-size: 12px; color: var(--text-secondary); }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18,18,18,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-default);
+      padding: 12px 24px;
+    }
+    .progress-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--border-default);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple));
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .progress-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .progress-label span { color: var(--purple); font-weight: 600; }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 28px;
+      transition: border-color 0.3s;
+    }
+    .section-card:hover { border-color: rgba(167,125,255,0.3); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .section-icon {
+      width: 44px; height: 44px;
+      background: rgba(167,125,255,0.15);
+      border: 1px solid rgba(167,125,255,0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-title-group h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .section-title-group p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+    .section-number {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--purple);
+      font-weight: 600;
+      background: rgba(167,125,255,0.1);
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* ── FORM GROUPS ── */
+    .form-group { margin-bottom: 24px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-label);
+      margin-bottom: 8px;
+    }
+    label .required { color: var(--purple); margin-left: 3px; }
+    label .hint {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="url"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(167,125,255,0.12);
+    }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239A9A9A' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+    select option { background: #1E1E1E; color: var(--text-primary); }
+
+    /* ── FILE INPUT ── */
+    .file-input-wrapper {
+      position: relative;
+      border: 2px dashed var(--border-default);
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .file-input-wrapper:hover { border-color: var(--purple); background: rgba(167,125,255,0.04); }
+    .file-input-wrapper input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .file-icon { font-size: 32px; margin-bottom: 10px; }
+    .file-text { font-size: 14px; color: var(--text-secondary); }
+    .file-text strong { color: var(--purple); }
+    .file-name { font-size: 13px; color: var(--purple); margin-top: 8px; display: none; }
+
+    /* ── RADIO & CHECKBOX ── */
+    .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .radio-option:hover, .checkbox-option:hover {
+      border-color: rgba(167,125,255,0.4);
+      background: rgba(167,125,255,0.05);
+    }
+    .radio-option input, .checkbox-option input { display: none; }
+    .radio-option.selected, .checkbox-option.selected {
+      border-color: var(--purple);
+      background: rgba(167,125,255,0.1);
+    }
+    .radio-custom, .checkbox-custom {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border-default);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .checkbox-custom { border-radius: 6px; }
+    .radio-option.selected .radio-custom,
+    .checkbox-option.selected .checkbox-custom {
+      border-color: var(--purple);
+      background: var(--purple);
+    }
+    .radio-option.selected .radio-custom::after {
+      content: '';
+      width: 8px; height: 8px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .checkbox-option.selected .checkbox-custom::after {
+      content: '✓';
+      font-size: 12px;
+      color: #fff;
+      font-weight: 700;
+    }
+    .option-label { font-size: 14px; color: var(--text-primary); line-height: 1.5; }
+
+    /* ── SCALE ── */
+    .scale-group { display: flex; flex-direction: column; gap: 16px; }
+    .scale-item { }
+    .scale-item-label { font-size: 13px; color: var(--text-label); margin-bottom: 10px; font-weight: 500; }
+    .scale-options { display: flex; gap: 8px; }
+    .scale-btn {
+      flex: 1;
+      padding: 10px 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .scale-btn:hover { border-color: var(--purple); color: var(--purple); }
+    .scale-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .scale-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+    .scale-labels span { font-size: 11px; color: var(--text-secondary); }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-wrapper { text-align: center; padding-top: 12px; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 56px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.3px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(167,125,255,0.35);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .submit-note { font-size: 12px; color: var(--text-secondary); margin-top: 14px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--purple-dark); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Vaga Aberta</div>
+  <h1>Processo Seletivo:<br /><span>Advogado(a) de Alta Performance</span></h1>
+  <p>Queremos conhecer você além do currículo. Responda com atenção e autenticidade. Este formulário é a primeira etapa da nossa seleção.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>5</strong><span>Seções</span></div>
+    <div class="hero-stat"><strong>~50</strong><span>Perguntas</span></div>
+    <div class="hero-stat"><strong>R$ 2.500</strong><span>+ Bônus</span></div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrapper">
+  <div class="progress-inner">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label">Progresso: <span id="progressText">0%</span></div>
+  </div>
+</div>
+
+<!-- MAIN FORM -->
+<div class="container">
+  <form id="mainForm" novalidate>
+
+    <!-- Web3Forms config -->
+    <input type="hidden" name="access_key" value="00000000-0000-0000-0000-000000000000" />
+    <input type="hidden" name="subject" value="Nova Candidatura: Advogado(a) de Alta Performance" />
+    <input type="hidden" name="from_name" value="Formulário GT Adv" />
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 1: INFORMAÇÕES BÁSICAS
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div class="section-title-group">
+          <h2>Informações Básicas e de Triagem</h2>
+          <p>Dados essenciais para identificação e contato.</p>
+        </div>
+        <div class="section-number">Seção 01 / 05</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome Completo <span class="required">*</span></label>
+          <input type="text" id="nome" name="Nome Completo" placeholder="Seu nome completo" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail <span class="required">*</span></label>
+          <input type="email" id="email" name="E-mail" placeholder="seu@email.com" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefone">Telefone com DDD <span class="required">*</span></label>
+          <input type="tel" id="telefone" name="Telefone" placeholder="(11) 99999-9999" required />
+        </div>
+        <div class="form-group">
+          <label for="cidade">Cidade e Estado <span class="required">*</span></label>
+          <input type="text" id="cidade" name="Cidade e Estado" placeholder="Ex: São Paulo, SP" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">Perfil no LinkedIn <span class="required">*</span></label>
+        <input type="url" id="linkedin" name="LinkedIn" placeholder="https://linkedin.com/in/seuperfil" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="oab_status">Possui inscrição ativa na OAB? <span class="required">*</span></label>
+          <select id="oab_status" name="Status OAB" required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Sim, ativa">Sim, ativa</option>
+            <option value="Não, aguardando emissão">Não, aguardando emissão</option>
+            <option value="Não possuo">Não possuo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="oab_numero">Número da OAB (se aplicável)</label>
+          <input type="text" id="oab_numero" name="Número OAB" placeholder="Ex: SP 123456" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tempo_formado">Tempo de formado em Direito <span class="required">*</span></label>
+          <select id="tempo_formado" name="Tempo de Formado" required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Menos de 1 ano">Menos de 1 ano</option>
+            <option value="1 a 3 anos">1 a 3 anos</option>
+            <option value="3 a 5 anos">3 a 5 anos</option>
+            <option value="Mais de 5 anos">Mais de 5 anos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modalidade">Modalidade de trabalho preferida <span class="required">*</span></label>
+          <select id="modalidade" name="Modalidade de Trabalho" required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Presencial">Presencial</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Totalmente Remoto">Totalmente Remoto</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="como_soube">Como você soube desta vaga?</label>
+        <input type="text" id="como_soube" name="Como soube da vaga" placeholder="Ex: LinkedIn, indicação de amigo, Instagram..." />
+      </div>
+
+      <div class="form-group">
+        <label>Anexe seu currículo em formato PDF <span class="required">*</span></label>
+        <div class="file-input-wrapper" id="fileWrapper">
+          <input type="file" name="Currículo" accept=".pdf" required id="fileInput" />
+          <div class="file-icon">📄</div>
+          <div class="file-text">Arraste seu arquivo aqui ou <strong>clique para selecionar</strong></div>
+          <div class="file-text" style="margin-top:4px; font-size:12px;">Apenas arquivos PDF • Máximo 10MB</div>
+          <div class="file-name" id="fileName"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 2: PERFIL COMPORTAMENTAL
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <div class="section-title-group">
+          <h2>Perfil Comportamental e Mentalidade</h2>
+          <p>Queremos entender como você pensa, age e aprende.</p>
+        </div>
+        <div class="section-number">Seção 02 / 05</div>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q1">1. Descreva uma situação em que você identificou um processo ineficiente e tomou a iniciativa para propor ou criar uma solução, mesmo que não fosse sua responsabilidade direta. <span class="required">*</span></label>
+        <textarea id="s2_q1" name="[S2] Iniciativa e Solução de Problemas" placeholder="Descreva a situação, a ação que tomou e o resultado..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q2">2. Qual foi o último tema (jurídico ou não) que despertou sua curiosidade a ponto de você pesquisar profundamente por conta própria? Compartilhe o que aprendeu. <span class="required">*</span></label>
+        <textarea id="s2_q2" name="[S2] Curiosidade e Aprendizado" placeholder="Descreva o tema e os principais aprendizados..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q3">3. Descreva um erro técnico ou de avaliação que você cometeu em um caso ou projeto e, mais importante, qual foi o principal aprendizado que tirou dessa experiência. <span class="required">*</span></label>
+        <textarea id="s2_q3" name="[S2] Erro e Aprendizado" placeholder="Seja honesto(a). Valorizamos a capacidade de aprender com os erros..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q4">4. Como você organiza seu dia para lidar com prazos apertados e múltiplas demandas simultâneas? Quais ferramentas ou métodos você usa? <span class="required">*</span></label>
+        <input type="text" id="s2_q4" name="[S2] Organização e Gestão do Tempo" placeholder="Ex: Uso Notion para priorizar tarefas, blocos de tempo no calendário..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q5">5. O que te motiva a dar o seu melhor no trabalho, além da remuneração? <span class="required">*</span></label>
+        <input type="text" id="s2_q5" name="[S2] Motivação Intrínseca" placeholder="O que te faz sair da cama animado(a) para trabalhar?" required />
+      </div>
+
+      <div class="form-group">
+        <label>6. Qual ambiente de trabalho mais estimula sua produtividade? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S2] Ambiente de Trabalho">
+          <label class="radio-option">
+            <input type="radio" name="[S2] Ambiente de Trabalho" value="A) Dinâmico, com muitas discussões e colaboração em tempo real" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Um ambiente dinâmico, com muitas discussões e colaboração em tempo real.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S2] Ambiente de Trabalho" value="B) Calmo e focado, com mais tempo para trabalho individual" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Um ambiente calmo e focado, com mais tempo para trabalho individual e concentrado.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S2] Ambiente de Trabalho" value="C) Um equilíbrio entre os dois" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Um equilíbrio entre os dois.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>7. Ao receber um feedback construtivo sobre seu trabalho, sua reação inicial mais comum é: <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S2] Reação a Feedback">
+          <label class="radio-option">
+            <input type="radio" name="[S2] Reação a Feedback" value="A) Justificar a decisão que tomou" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Justificar a decisão que tomou.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S2] Reação a Feedback" value="B) Agradecer e perguntar mais detalhes para entender a fundo" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Agradecer e perguntar mais detalhes para entender a fundo.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S2] Reação a Feedback" value="C) Anotar para refletir sobre o assunto mais tarde" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Anotar para refletir sobre o assunto mais tarde.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q8">8. Quando você encontra uma barreira ou um "não" para uma solicitação, qual sua reação típica? <span class="required">*</span></label>
+        <input type="text" id="s2_q8" name="[S2] Reação a Barreiras" placeholder="Descreva como você costuma reagir e o que faz a seguir..." required />
+      </div>
+
+      <div class="form-group">
+        <label>9. Em uma escala de 1 (iniciante) a 5 (avançado), como você se avalia nas seguintes competências: <span class="required">*</span></label>
+        <div class="scale-group">
+          <div class="scale-item">
+            <div class="scale-item-label">Organização e Planejamento</div>
+            <div class="scale-options" data-name="[S2] Escala - Organização e Planejamento">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Iniciante</span><span>Avançado</span></div>
+            <input type="hidden" name="[S2] Escala - Organização e Planejamento" id="scale_s2_org" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Comunicação Interpessoal</div>
+            <div class="scale-options" data-name="[S2] Escala - Comunicação Interpessoal">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Iniciante</span><span>Avançado</span></div>
+            <input type="hidden" name="[S2] Escala - Comunicação Interpessoal" id="scale_s2_com" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Trabalho em Equipe</div>
+            <div class="scale-options" data-name="[S2] Escala - Trabalho em Equipe">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Iniciante</span><span>Avançado</span></div>
+            <input type="hidden" name="[S2] Escala - Trabalho em Equipe" id="scale_s2_team" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Resiliência sob Pressão</div>
+            <div class="scale-options" data-name="[S2] Escala - Resiliência sob Pressão">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Iniciante</span><span>Avançado</span></div>
+            <input type="hidden" name="[S2] Escala - Resiliência sob Pressão" id="scale_s2_res" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s2_q10">10. Que tipo de tarefa ou projeto te dá mais energia e satisfação ao realizar? <span class="required">*</span></label>
+        <input type="text" id="s2_q10" name="[S2] Tarefa que dá energia" placeholder="Ex: Elaborar uma estratégia jurídica complexa, negociar contratos..." required />
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 3: CONHECIMENTO JURÍDICO
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">⚖️</div>
+        <div class="section-title-group">
+          <h2>Conhecimento Jurídico e Interesse Estratégico</h2>
+          <p>Avalie sua experiência prática nas principais áreas do direito.</p>
+        </div>
+        <div class="section-number">Seção 03 / 05</div>
+      </div>
+
+      <div class="form-group">
+        <label>1. Avalie seu nível de conhecimento <strong>prático</strong> (1 = Básico, 5 = Avançado) nas seguintes áreas: <span class="required">*</span></label>
+        <div class="scale-group">
+          <div class="scale-item">
+            <div class="scale-item-label">Direito Empresarial — Societário</div>
+            <div class="scale-options" data-name="[S3] Escala - Dir. Empresarial Societário">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Básico</span><span>Avançado</span></div>
+            <input type="hidden" name="[S3] Escala - Dir. Empresarial Societário" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Direito Empresarial — Contratos</div>
+            <div class="scale-options" data-name="[S3] Escala - Dir. Empresarial Contratos">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Básico</span><span>Avançado</span></div>
+            <input type="hidden" name="[S3] Escala - Dir. Empresarial Contratos" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Direito Trabalhista — Defesa de Reclamada</div>
+            <div class="scale-options" data-name="[S3] Escala - Dir. Trabalhista">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Básico</span><span>Avançado</span></div>
+            <input type="hidden" name="[S3] Escala - Dir. Trabalhista" />
+          </div>
+          <div class="scale-item">
+            <div class="scale-item-label">Direito Tributário — Consultivo</div>
+            <div class="scale-options" data-name="[S3] Escala - Dir. Tributário">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Básico</span><span>Avançado</span></div>
+            <input type="hidden" name="[S3] Escala - Dir. Tributário" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q2">2. Descreva sua experiência mais relevante na elaboração ou revisão de contratos empresariais. Qual foi o contrato mais complexo em que trabalhou e qual era o desafio? <span class="required">*</span></label>
+        <textarea id="s3_q2" name="[S3] Experiência em Contratos" placeholder="Descreva o tipo de contrato, o contexto e o desafio enfrentado..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q3">3. No âmbito do Direito Trabalhista, descreva sua experiência na condução de uma defesa. Qual foi a tese principal e qual o resultado alcançado? <span class="required">*</span></label>
+        <textarea id="s3_q3" name="[S3] Experiência Trabalhista" placeholder="Descreva o caso, a estratégia de defesa e o resultado..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>4. Qual dessas áreas você tem mais interesse em aprofundar nos próximos 2 anos? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S3] Área de Interesse">
+          <label class="radio-option">
+            <input type="radio" name="[S3] Área de Interesse" value="A) Societário e M&A" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Societário e M&A</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Área de Interesse" value="B) Contratos e Negociações Complexas" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Contratos e Negociações Complexas</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Área de Interesse" value="C) Contencioso Estratégico Trabalhista" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Contencioso Estratégico Trabalhista</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Área de Interesse" value="D) Planejamento Tributário" />
+            <div class="radio-custom"></div>
+            <span class="option-label">D) Planejamento Tributário</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q5">5. Cite duas teses ou discussões jurídicas atuais em Direito Empresarial ou Trabalhista que você considera mais relevantes. <span class="required">*</span></label>
+        <input type="text" id="s3_q5" name="[S3] Teses Jurídicas Relevantes" placeholder="Ex: Reforma trabalhista e teletrabalho, desconsideração da personalidade jurídica..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q6">6. Qual sua experiência com a elaboração de documentos societários (atas de reunião, alterações de contrato social, etc.)? <span class="required">*</span></label>
+        <input type="text" id="s3_q6" name="[S3] Experiência Societária" placeholder="Descreva brevemente sua experiência com documentos societários..." required />
+      </div>
+
+      <div class="form-group">
+        <label>7. Você já participou de alguma auditoria legal (due diligence)? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S3] Due Diligence">
+          <label class="radio-option">
+            <input type="radio" name="[S3] Due Diligence" value="A) Sim, ativamente" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Sim, ativamente.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Due Diligence" value="B) Sim, como suporte" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Sim, como suporte.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Due Diligence" value="C) Não, mas tenho interesse em aprender" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Não, mas tenho interesse em aprender.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S3] Due Diligence" value="D) Não e não é uma área de interesse" />
+            <div class="radio-custom"></div>
+            <span class="option-label">D) Não e não é uma área de interesse.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q8">8. Como você se mantém atualizado(a) sobre as mudanças na legislação e na jurisprudência? <span class="required">*</span></label>
+        <input type="text" id="s3_q8" name="[S3] Atualização Jurídica" placeholder="Ex: Newsletters, STJ/TST, grupos de advogados, cursos..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q9">9. Qual sua experiência com os sistemas PJe e e-SAJ? <span class="required">*</span></label>
+        <input type="text" id="s3_q9" name="[S3] Experiência PJe e e-SAJ" placeholder="Descreva seu nível de familiaridade com cada sistema..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s3_q10">10. Se você pudesse criar um novo serviço jurídico para empresas, combinando diferentes áreas do direito, que serviço seria esse e por quê? <span class="required">*</span></label>
+        <textarea id="s3_q10" name="[S3] Novo Serviço Jurídico" placeholder="Seja criativo(a). Descreva o serviço, o público-alvo e o valor que ele geraria..." required></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 4: TECNOLOGIA E IA
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🤖</div>
+        <div class="section-title-group">
+          <h2>Tecnologia e Inteligência Artificial</h2>
+          <p>Avalie sua relação com inovação e ferramentas tecnológicas.</p>
+        </div>
+        <div class="section-number">Seção 04 / 05</div>
+      </div>
+
+      <div class="form-group">
+        <label>1. Qual seu nível de familiaridade com o uso de IA (ChatGPT, Gemini, etc.) aplicada ao Direito? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S4] Nível de Familiaridade com IA">
+          <label class="radio-option">
+            <input type="radio" name="[S4] Nível de Familiaridade com IA" value="A) Nunca utilizei para fins profissionais" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Nunca utilizei para fins profissionais.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S4] Nível de Familiaridade com IA" value="B) Utilizo ocasionalmente para pesquisas ou inspiração" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Utilizo ocasionalmente para pesquisas ou inspiração.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S4] Nível de Familiaridade com IA" value="C) Utilizo regularmente para auxiliar na redação de minutas e pesquisa" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Utilizo regularmente para auxiliar na redação de minutas e pesquisa.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S4] Nível de Familiaridade com IA" value="D) Tenho conhecimento avançado: criação de prompts e automação de tarefas" />
+            <div class="radio-custom"></div>
+            <span class="option-label">D) Tenho conhecimento avançado: criação de prompts e automação de tarefas.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q2">2. Descreva um exemplo prático de como você usou (ou usaria) IA para resolver um problema jurídico ou otimizar uma tarefa em um caso. <span class="required">*</span></label>
+        <textarea id="s4_q2" name="[S4] Exemplo Prático de Uso de IA" placeholder="Seja específico(a). Descreva o problema, a ferramenta e o resultado..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q3">3. Na sua opinião, qual o maior risco ético e a maior oportunidade de eficiência que a IA generativa traz para a advocacia nos próximos 5 anos? <span class="required">*</span></label>
+        <textarea id="s4_q3" name="[S4] Risco e Oportunidade da IA" placeholder="Apresente sua visão crítica e fundamentada sobre o tema..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>4. Em uma escala de 1 (nenhum interesse) a 5 (muito interesse), qual seu interesse em aprender a programar (ex: Python) para automação de tarefas jurídicas? <span class="required">*</span></label>
+        <div class="scale-group">
+          <div class="scale-item">
+            <div class="scale-item-label">Interesse em Programação para Automação Jurídica</div>
+            <div class="scale-options" data-name="[S4] Escala - Interesse em Programação">
+              <button type="button" class="scale-btn" data-value="1">1</button>
+              <button type="button" class="scale-btn" data-value="2">2</button>
+              <button type="button" class="scale-btn" data-value="3">3</button>
+              <button type="button" class="scale-btn" data-value="4">4</button>
+              <button type="button" class="scale-btn" data-value="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Nenhum interesse</span><span>Muito interesse</span></div>
+            <input type="hidden" name="[S4] Escala - Interesse em Programação" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>5. Quais dessas ferramentas tecnológicas você já utilizou profissionalmente? (Marque todas que se aplicam) <span class="required">*</span></label>
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" name="[S4] Ferramentas - Software Jurídico" value="Sim" />
+            <div class="checkbox-custom"></div>
+            <span class="option-label">Software Jurídico (Astrea, ProJuris, Themis, etc.)</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="[S4] Ferramentas - Automação" value="Sim" />
+            <div class="checkbox-custom"></div>
+            <span class="option-label">Ferramentas de automação (Zapier, Make/Integromat)</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="[S4] Ferramentas - BI" value="Sim" />
+            <div class="checkbox-custom"></div>
+            <span class="option-label">Plataformas de BI (Power BI, Looker, Google Data Studio)</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="[S4] Ferramentas - Gestão de Projetos" value="Sim" />
+            <div class="checkbox-custom"></div>
+            <span class="option-label">Ferramentas de gestão de projetos (Asana, Trello, Monday, Notion)</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="[S4] Ferramentas - IA Generativa" value="Sim" />
+            <div class="checkbox-custom"></div>
+            <span class="option-label">IA Generativa (ChatGPT, Gemini, Copilot, etc.)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q6">6. Qual sua opinião sobre o uso de Legal Analytics (Jurimetria) para prever resultados de processos? <span class="required">*</span></label>
+        <input type="text" id="s4_q6" name="[S4] Opinião sobre Jurimetria" placeholder="Compartilhe sua visão sobre o uso de dados na advocacia..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q7">7. Você consome conteúdo sobre tecnologia e inovação no direito? Se sim, quais fontes? <span class="required">*</span></label>
+        <input type="text" id="s4_q7" name="[S4] Fontes de Conteúdo sobre LegalTech" placeholder="Ex: Podcast Juridicamente, blog Justto, newsletter Jota..." required />
+      </div>
+
+      <div class="form-group">
+        <label>8. Se o escritório oferecesse um curso sobre IA aplicada ao Direito, sua reação seria: <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S4] Reação a Curso de IA">
+          <label class="radio-option">
+            <input type="radio" name="[S4] Reação a Curso de IA" value="A) Participaria por obrigação" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Participaria por obrigação.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S4] Reação a Curso de IA" value="B) Teria interesse e participaria ativamente" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Teria interesse e participaria ativamente.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S4] Reação a Curso de IA" value="C) Teria muito interesse e buscaria ser um dos destaques" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Teria muito interesse e buscaria ser um dos destaques.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q9">9. Além da IA, que outra tecnologia você acredita que vai impactar a advocacia em breve? <span class="required">*</span></label>
+        <input type="text" id="s4_q9" name="[S4] Outra Tecnologia Impactante" placeholder="Ex: Blockchain para contratos inteligentes, computação quântica..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s4_q10">10. Imagine que você tem acesso a uma ferramenta de IA que analisa todos os documentos de um caso. Como você a usaria para construir uma defesa mais forte? <span class="required">*</span></label>
+        <textarea id="s4_q10" name="[S4] IA para Construção de Defesa" placeholder="Descreva sua estratégia de uso da ferramenta, quais insights buscaria e como os aplicaria..." required></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SEÇÃO 5: AMBIÇÃO E CARREIRA
+    ══════════════════════════════════════ -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🚀</div>
+        <div class="section-title-group">
+          <h2>Ambição e Alinhamento de Carreira</h2>
+          <p>Queremos entender seus objetivos e visão de futuro.</p>
+        </div>
+        <div class="section-number">Seção 05 / 05</div>
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q1">1. Imagine-se daqui a 5 anos, no seu cenário profissional ideal. Descreva como seria um dia de trabalho, as responsabilidades que teria e o impacto que estaria gerando. <span class="required">*</span></label>
+        <textarea id="s5_q1" name="[S5] Visão de Carreira em 5 Anos" placeholder="Não se prenda a cargos, foque na atuação e no impacto que deseja gerar..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q2">2. O que você mais valoriza em um ambiente de trabalho em equipe dentro de um escritório? E o que mais te desmotiva? <span class="required">*</span></label>
+        <textarea id="s5_q2" name="[S5] Valores e Desmotivações" placeholder="Seja honesto(a). Isso nos ajuda a entender se somos o ambiente certo para você..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>3. Qual modelo de crescimento de carreira mais te atrai? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S5] Modelo de Crescimento">
+          <label class="radio-option">
+            <input type="radio" name="[S5] Modelo de Crescimento" value="A) Especialização profunda em uma única área" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Especialização profunda em uma única área, tornando-se referência técnica.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S5] Modelo de Crescimento" value="B) Desenvolvimento de habilidades de gestão para liderar equipes" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Desenvolvimento de habilidades de gestão para liderar equipes e projetos.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S5] Modelo de Crescimento" value="C) Caminho híbrido: técnica com gestão" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) Um caminho híbrido, combinando atuação técnica com gestão.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q4">4. Por que você está buscando uma nova oportunidade profissional neste momento? <span class="required">*</span></label>
+        <input type="text" id="s5_q4" name="[S5] Motivação para Nova Oportunidade" placeholder="Seja transparente sobre o que te move nesta busca..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q5">5. O que, para você, significa "ter sucesso" na advocacia? <span class="required">*</span></label>
+        <input type="text" id="s5_q5" name="[S5] Definição de Sucesso" placeholder="Descreva sua visão pessoal de sucesso profissional..." required />
+      </div>
+
+      <div class="form-group">
+        <label>6. A possibilidade de se tornar sócio(a) do escritório no futuro é um fator importante para você? <span class="required">*</span></label>
+        <div class="radio-group" data-name="[S5] Interesse em Sociedade">
+          <label class="radio-option">
+            <input type="radio" name="[S5] Interesse em Sociedade" value="A) Sim, é meu principal objetivo de carreira" required />
+            <div class="radio-custom"></div>
+            <span class="option-label">A) Sim, é meu principal objetivo de carreira.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S5] Interesse em Sociedade" value="B) Sim, é um fator muito relevante" />
+            <div class="radio-custom"></div>
+            <span class="option-label">B) Sim, é um fator muito relevante.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S5] Interesse em Sociedade" value="C) É interessante, mas não é um fator decisivo" />
+            <div class="radio-custom"></div>
+            <span class="option-label">C) É interessante, mas não é um fator decisivo.</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="[S5] Interesse em Sociedade" value="D) Não, prefiro focar na atuação técnica sem responsabilidade societária" />
+            <div class="radio-custom"></div>
+            <span class="option-label">D) Não, prefiro focar na atuação técnica sem responsabilidade societária.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q7">7. Que tipo de mentoria ou suporte você espera receber de um líder ou gestor? <span class="required">*</span></label>
+        <input type="text" id="s5_q7" name="[S5] Expectativa de Mentoria" placeholder="Descreva como você aprende melhor e o que espera de um bom líder..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q8">8. Descreva uma conquista profissional (ou acadêmica) da qual você mais se orgulha e por quê. <span class="required">*</span></label>
+        <textarea id="s5_q8" name="[S5] Maior Conquista" placeholder="Descreva a conquista, o contexto e por que ela é significativa para você..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q9">9. Quais são suas expectativas salariais e de benefícios para esta posição? <span class="required">*</span></label>
+        <input type="text" id="s5_q9" name="[S5] Expectativa Salarial" placeholder="Ex: R$ 3.500 fixo + variável, benefícios como plano de saúde..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="s5_q10">10. Por que você acredita que nosso escritório é o lugar certo para você alcançar seus objetivos de carreira? O que te atraiu em nossa proposta? <span class="required">*</span></label>
+        <textarea id="s5_q10" name="[S5] Por que nosso escritório" placeholder="Seja específico(a). O que te diferencia dos demais candidatos e por que você é a escolha certa?" required></textarea>
+      </div>
+
+      <div class="submit-wrapper">
+        <button type="button" class="btn-submit" id="btnEnviar" onclick="enviarFormulario()">Enviar Candidatura →</button>
+        <div id="msgEnvio" style="display:none;margin-top:16px;padding:14px 20px;border-radius:8px;font-size:14px;font-weight:600;"></div>
+        <p class="submit-note">Ao enviar, suas respostas serão encaminhadas com segurança para nossa equipe de seleção.<br />Retornaremos em até 5 dias úteis para os perfis selecionados.</p>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<footer>
+  <p>Processo Seletivo Confidencial &nbsp;·&nbsp; Todas as informações fornecidas são tratadas com sigilo.</p>
+</footer>
+
+<script>
+  // ── PROGRESS BAR ──
+  function updateProgress() {
+    const inputs = document.querySelectorAll('#mainForm input[required], #mainForm textarea[required], #mainForm select[required]');
+    let filled = 0;
+    inputs.forEach(inp => {
+      if (inp.type === 'radio') {
+        const group = document.querySelectorAll(`input[name="${inp.name}"]`);
+        const checked = [...group].some(r => r.checked);
+        if (checked) filled++;
+      } else if (inp.type === 'file') {
+        if (inp.files && inp.files.length > 0) filled++;
+      } else if (inp.tagName === 'SELECT') {
+        if (inp.value) filled++;
+      } else {
+        if (inp.value.trim()) filled++;
+      }
+    });
+    // count unique radio groups
+    const radioNames = new Set([...document.querySelectorAll('#mainForm input[type="radio"][required]')].map(r => r.name));
+    const totalRadioGroups = radioNames.size;
+    const totalInputs = inputs.length - document.querySelectorAll('#mainForm input[type="radio"][required]').length + totalRadioGroups;
+    const pct = Math.round((filled / totalInputs) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '%';
+  }
+  document.getElementById('mainForm').addEventListener('input', updateProgress);
+  document.getElementById('mainForm').addEventListener('change', updateProgress);
+
+  // ── RADIO CUSTOM STYLE ──
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const radio = this.querySelector('input[type="radio"]');
+      radio.checked = true;
+      const name = radio.name;
+      document.querySelectorAll(`.radio-option input[name="${CSS.escape(name)}"]`).forEach(r => {
+        r.closest('.radio-option').classList.remove('selected');
+      });
+      this.classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  // ── CHECKBOX CUSTOM STYLE ──
+  document.querySelectorAll('.checkbox-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const cb = this.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      this.classList.toggle('selected', cb.checked);
+      updateProgress();
+    });
+  });
+
+  // ── SCALE BUTTONS ──
+  document.querySelectorAll('.scale-options').forEach(group => {
+    const name = group.dataset.name;
+    const hiddenInput = document.querySelector(`input[name="${CSS.escape(name)}"]`);
+    group.querySelectorAll('.scale-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        group.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        if (hiddenInput) hiddenInput.value = this.dataset.value;
+        updateProgress();
+      });
+    });
+  });
+
+  // ── FILE INPUT ──
+  document.getElementById('fileInput').addEventListener('change', function() {
+    const nameEl = document.getElementById('fileName');
+    if (this.files && this.files[0]) {
+      nameEl.textContent = '✓ ' + this.files[0].name;
+      nameEl.style.display = 'block';
+      document.getElementById('fileWrapper').style.borderColor = 'var(--border-focus)';
+    }
+    updateProgress();
+  });
+
+  // ── ENVIO COMPLETO VIA FORMSPREE ──
+  async function enviarFormulario() {
+    const btn = document.getElementById('btnEnviar');
+    const msgDiv = document.getElementById('msgEnvio');
+    const form = document.getElementById('mainForm');
+
+    // Coletar TODOS os campos do formulário
+    const formData = new FormData(form);
+
+    // Construir objeto com todos os campos para envio via JSON
+    const dados = {};
+    formData.forEach((value, key) => {
+      if (key === 'access_key' || key === 'subject' || key === 'from_name') return;
+      if (value instanceof File) return; // arquivos tratados separadamente
+      if (dados[key]) {
+        dados[key] = dados[key] + ' | ' + value;
+      } else {
+        dados[key] = value || '(não respondido)';
+      }
+    });
+
+    // Montar mensagem completa e legível
+    let mensagem = '=== NOVA CANDIDATURA: ADVOGADO(A) DE ALTA PERFORMANCE ===\n\n';
+    mensagem += '--- SEÇÃO 1: INFORMAÇÕES BÁSICAS ---\n';
+    for (const [campo, valor] of Object.entries(dados)) {
+      if (campo.startsWith('[S1]') || (!campo.startsWith('[S') && campo !== '_subject' && campo !== '_captcha' && campo !== '_template')) {
+        mensagem += `${campo}: ${valor}\n`;
+      }
+    }
+    mensagem += '\n--- SEÇÃO 2: PERFIL COMPORTAMENTAL ---\n';
+    for (const [campo, valor] of Object.entries(dados)) {
+      if (campo.startsWith('[S2]')) mensagem += `${campo.replace('[S2] ','')}: ${valor}\n`;
+    }
+    mensagem += '\n--- SEÇÃO 3: CONHECIMENTO JURÍDICO ---\n';
+    for (const [campo, valor] of Object.entries(dados)) {
+      if (campo.startsWith('[S3]')) mensagem += `${campo.replace('[S3] ','')}: ${valor}\n`;
+    }
+    mensagem += '\n--- SEÇÃO 4: TECNOLOGIA E IA ---\n';
+    for (const [campo, valor] of Object.entries(dados)) {
+      if (campo.startsWith('[S4]')) mensagem += `${campo.replace('[S4] ','')}: ${valor}\n`;
+    }
+    mensagem += '\n--- SEÇÃO 5: AMBIÇÃO E CARREIRA ---\n';
+    for (const [campo, valor] of Object.entries(dados)) {
+      if (campo.startsWith('[S5]')) mensagem += `${campo.replace('[S5] ','')}: ${valor}\n`;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    msgDiv.style.display = 'none';
+
+    try {
+      // Envia via backend Flask — todos os campos incluindo currículo
+      const response = await fetch('/enviar', {
+        method: 'POST',
+        body: formData   // FormData já inclui todos os campos e o arquivo
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.status === 'ok') {
+        msgDiv.style.background = '#1a3a1a';
+        msgDiv.style.border = '1px solid #4CAF50';
+        msgDiv.style.color = '#4CAF50';
+        msgDiv.innerHTML = '✓ Candidatura enviada com sucesso! Retornaremos em até 5 dias úteis.';
+        msgDiv.style.display = 'block';
+        btn.textContent = 'Enviado ✓';
+        btn.style.background = '#4CAF50';
+        form.reset();
+        document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+        document.querySelectorAll('.checkbox-option').forEach(o => o.classList.remove('selected'));
+        document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+        updateProgress();
+      } else {
+        throw new Error(result.mensagem || 'Erro no envio');
+      }
+    } catch (err) {
+      msgDiv.style.background = '#3a1a1a';
+      msgDiv.style.border = '1px solid #FF5252';
+      msgDiv.style.color = '#FF5252';
+      msgDiv.innerHTML = '✗ Erro ao enviar. Por favor, tente novamente ou entre em contato diretamente.';
+      msgDiv.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Enviar Candidatura →';
+      console.error('Erro:', err);
+    }
+  }
+</script>
+
+</body>
+</html>
